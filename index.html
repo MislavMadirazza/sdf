@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2ZKD STUDIO - Creative Advertising & Marketing Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 180px 2rem 120px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        section {
+            padding: 100px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            color: #667eea;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #4a5568;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 45px;
+            margin-top: 50px;
+        }
+
+        .advantage-card {
+            background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+            padding: 45px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+        }
+
+        .advantage-card h3 {
+            font-size: 1.7rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .advantage-card p {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .process-section {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecf3 100%);
+            padding: 100px 2rem;
+        }
+
+        .process-steps {
+            max-width: 1000px;
+            margin: 60px auto 0;
+            position: relative;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .step-content {
+            margin-left: 30px;
+            flex: 1;
+        }
+
+        .step-content h3 {
+            font-size: 1.7rem;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+
+        .step-content p {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .step-arrow {
+            position: absolute;
+            left: 35px;
+            top: 70px;
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, #667eea, transparent);
+        }
+
+        .process-step:last-child .step-arrow {
+            display: none;
+        }
+
+        .contact-section {
+            background: white;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 50px auto 0;
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 50px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer-section {
+            background: #2d3748;
+            color: white;
+            padding: 80px 2rem 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .contact-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        .contact-item p {
+            font-size: 1.15rem;
+            font-weight: 300;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.8;
+        }
+
+        .footer-bottom {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .services-grid,
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">2ZKD STUDIO</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Transform Your Brand with Creative Excellence</h1>
+            <p>We are a full-service advertising and marketing agency dedicated to crafting innovative strategies that elevate brands and drive measurable results through creative storytelling and data-driven insights</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header">
+            <div class="section-subtitle">Who We Are</div>
+            <h2 class="section-title">Crafting Success Stories</h2>
+        </div>
+        <div class="about-content">
+            <p>2ZKD STUDIO is a dynamic advertising and public relations agency based in Zagreb, Croatia, specializing in comprehensive marketing solutions for forward-thinking businesses. Since our establishment, we have been committed to delivering exceptional creative services that resonate with audiences and drive brand growth. Our team combines strategic thinking with artistic excellence to produce campaigns that not only capture attention but also deliver tangible business results. We believe in the power of authentic storytelling and innovative approaches to help our clients stand out in competitive markets. With a client-centric philosophy and a passion for excellence, we transform marketing challenges into opportunities for growth and success.</p>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-header">
+            <div class="section-subtitle">What We Offer</div>
+            <h2 class="section-title">Our Core Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Brand Strategy & Development</h3>
+                <p>We craft compelling brand identities that resonate with your target audience and differentiate you from competitors. Our strategic approach combines market research, creative design, and positioning expertise to build brands that inspire loyalty and drive business growth in today's dynamic marketplace.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📢</div>
+                <h3>Integrated Marketing Campaigns</h3>
+                <p>Our comprehensive marketing campaigns seamlessly blend traditional and digital channels to maximize your reach and impact. From concept development to execution and analysis, we create cohesive strategies that engage audiences across multiple touchpoints, ensuring your message resonates and converts effectively.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💼</div>
+                <h3>Public Relations & Media Management</h3>
+                <p>We manage your corporate reputation and media presence with precision and professionalism. Our PR services include media relations, crisis communication, press release distribution, and strategic communication planning that enhances your brand visibility, builds credibility, and maintains positive relationships with key stakeholders.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages">
+        <div class="section-header">
+            <div class="section-subtitle">Why Choose Us</div>
+            <h2 class="section-title">The 2ZKD Advantage</h2>
+        </div>
+        <div class="advantages-grid">
+            <div class="advantage-card">
+                <h3>Strategic Innovation</h3>
+                <p>We don't just follow trends—we set them. Our team combines deep market insights with creative thinking to develop innovative strategies that position your brand ahead of the curve. Every campaign we create is built on solid research and designed to deliver measurable results that exceed expectations.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>Dedicated Partnership</h3>
+                <p>Your success is our priority. We work as an extension of your team, providing personalized attention and tailored solutions that align with your business goals. Our collaborative approach ensures transparent communication, flexibility, and a genuine commitment to achieving your marketing objectives.</p>
+            </div>
+            <div class="advantage-card">
+                <h3>Proven Track Record</h3>
+                <p>Our portfolio speaks for itself. With years of experience delivering successful campaigns across diverse industries, we bring expertise, reliability, and a results-oriented mindset to every project. Our clients trust us to transform their vision into reality with creativity, precision, and measurable impact.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="process-section">
+        <section id="process">
+            <div class="section-header">
+                <div class="section-subtitle">How We Work</div>
+                <h2 class="section-title">Our Creative Process</h2>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Discovery & Strategy</h3>
+                        <p>We begin by deeply understanding your business, target audience, competitive landscape, and marketing objectives. Through comprehensive research and strategic planning sessions, we identify opportunities and develop a customized roadmap that aligns with your vision and sets clear benchmarks for success.</p>
+                    </div>
+                    <div class="step-arrow"></div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Creative Development</h3>
+                        <p>Our talented team brings your brand story to life through compelling creative concepts, engaging content, and visually stunning designs. We collaborate closely with you throughout the development process, refining ideas and ensuring every element reflects your brand identity and resonates with your audience.</p>
+                    </div>
+                    <div class="step-arrow"></div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Launch & Optimization</h3>
+                        <p>We execute your campaign with precision across chosen channels, monitoring performance in real-time and making data-driven adjustments to maximize results. Our ongoing optimization ensures your marketing investment delivers the highest possible return, with transparent reporting that keeps you informed every step of the way.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <div class="section-subtitle">Get In Touch</div>
+            <h2 class="section-title">Let's Create Something Amazing</h2>
+        </div>
+        <form class="contact-form">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="your.email@company.com">
+            </div>
+            <div class="form-group">
+                <label for="company">Company Name</label>
+                <input type="text" id="company" name="company" placeholder="Your company name">
+            </div>
+            <div class="form-group">
+                <label for="message">Tell Us About Your Project</label>
+                <textarea id="message" name="message" required placeholder="Describe your project, goals, and how we can help you achieve success..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+    </section>
+
+    <footer class="footer-section">
+        <div class="footer-content">
+            <h3 class="footer-title">2ZKD STUDIO d.o.o.</h3>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <h4>Our Location</h4>
+                    <p>Kosorova 7, 10000<br>Zagreb, Croatia</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <h4>Email Us</h4>
+                    <p><a href="mailto:info@zkdstudio.pro">info@zkdstudio.pro</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 2ZKD STUDIO d.o.o. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
